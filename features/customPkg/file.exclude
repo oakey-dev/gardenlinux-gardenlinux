@@ -1,0 +1,4 @@
+/tmp/pkg
+/etc/apt/sources.list.d/local-build.list
+/etc/apt/preferences.d/build-tmp.pref
+/var/lib/apt/lists/*
