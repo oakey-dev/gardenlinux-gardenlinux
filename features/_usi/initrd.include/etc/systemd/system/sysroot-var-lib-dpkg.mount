@@ -1,0 +1,9 @@
+[Unit]
+After=sysroot-var.mount
+Requires=sysroot-var.mount
+
+[Mount]
+What=/root.img
+Where=/sysroot/var/lib/dpkg
+Type=erofs
+Options=X-mount.subdir=/var/lib/dpkg
