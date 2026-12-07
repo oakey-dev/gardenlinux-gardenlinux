@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+PDIR="/var/lib/ssh"
+[[ -d "$PDIR" ]] || mkdir -m 0700 "$PDIR"
+[[ -f "$PDIR/ssh_host_rsa_key" ]]             || ssh-keygen -t rsa -b 4096  -f "$PDIR/ssh_host_rsa_key" -N ""
+[[ -f "$PDIR/ssh_host_ecdsa_key" ]]           || ssh-keygen -t ecdsa -b 521 -f "$PDIR/ssh_host_ecdsa_key" -N ""
+[[ -f "$PDIR/ssh_host_mldsa44_ed25519_key" ]] || ssh-keygen -t mldsa44-ed25519 -f "$PDIR/ssh_host_mldsa44_ed25519_key" -N ""
+
+for key in "$PDIR"/ssh_host_*; do
+    cp -p "$key" "/etc/ssh/${key#$PDIR/}"
+done

@@ -54,7 +54,13 @@ AuthenticationMethods publickey
 
 # Supported HostKey algorithms by order of preference.
 
-HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
 HostKey /etc/ssh/ssh_host_rsa_key
+HostKeyAlgorithms ssh-mldsa44-ed25519,ecdsa-sha2-nistp521,rsa-sha2-512
+
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256@libssh.org
 
 Include /etc/ssh/sshd_config.d/*.conf
